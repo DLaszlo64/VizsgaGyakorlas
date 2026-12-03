@@ -44,8 +44,8 @@ export default function UjEgites(){
           <input
             type="number"
             placeholder="Távolság a Naptól (millió km)"
-            value={tavolsag}
-            onChange={(e) => setTavolsag(e.target.value)}
+            value={fold_tavolsag}
+            onChange={(e) => setFold_tavolsag(e.target.value)}
           />
           <textarea
             placeholder="Rövid leírás..."

@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #a8bfdc;
+}
+
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #a8bfdc;
+  padding: 0 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Felső világoskék navigációs sáv */
+.top-navbar {
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.top-link {
+  text-decoration: none;
+  color: #36455a;
+  font-size: 0.92rem;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.top-link:hover {
+  color: #0f172a;
+}
+
+.top-link.active {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Főoldal űrháttérrel */
+.hero-space {
+  flex: 1;
+  min-height: calc(100vh - 64px);
+  background-color: #05070c;
+  background-image: url('/naprendszer.jpg'),
+    url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-banner {
+  background-color: rgba(24, 32, 38, 0.72);
+  padding: 36px 24px;
+  margin-top: 24px;
+}
+
+.hero-banner h1 {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.hero-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 40px;
+}
+
+.space-btn {
+  flex: 1;
+  background-color: rgba(110, 120, 130, 0.85);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.space-btn:hover {
+  background-color: rgba(130, 142, 154, 0.95);
+}
+
+.btn-danger {
+  background-color: #b91c1c;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+/* Aloldalak */
+.page-container {
+  flex: 1;
+  background-color: #0b101b;
+  color: #f1f5f9;
+  padding: 36px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.content-card {
+  width: 100%;
+  max-width: 960px;
+  background-color: #141c2b;
+  border: 1px solid #263248;
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.content-card h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.placeholder-text {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+/* Űrlapok */
+.space-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 480px;
+}
+
+.space-form input,
+.space-form textarea {
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #334155;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.success-msg {
+  color: #4ade80;
+  margin-top: 14px;
+}
