@@ -47,6 +47,12 @@ export default function UjEgites(){
             value={fold_tavolsag}
             onChange={(e) => setFold_tavolsag(e.target.value)}
           />
+          <input
+            type="number"
+            placeholder="Tömege (T)"
+            value={tomeg}
+            onChange={(e) => setTomeg(e.target.value)}
+          />
           <textarea
             placeholder="Rövid leírás..."
             rows={3}
