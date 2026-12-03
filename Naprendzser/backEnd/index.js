@@ -23,13 +23,17 @@ app.get("/", (req, res) =>{
 
 app.delete("/torles", async (req, res)=>{
     const {id} = req.body
-    const sql = "DELETE FROM bolygok WHERE bolygo_id = ?"
-    const [rows] = await pool.query(sql, [id])
+    
 
     if (!id) {
-        res.status(404).json("Nincs ilyen bolygo")
+        res.status(400).json("Hiánzo id")
     }else{
         try{
+            const sql = "DELETE FROM bolygok WHERE bolygo_id = ?"
+            const [rows] = await pool.query(sql, [id])
+            if (rows.affectedRows ===0) {
+                return res.status(404).json("Nincs ilyen id")
+            }
             res.status(200).json(rows)
         }catch(err){
             res.status(500).json(err)
@@ -43,7 +47,7 @@ app.post("/ujbolygo", async (req, res) =>{
     const sql = "INSERT INTO bolygok(neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras, url) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)"
     const [rows] = await pool.query(sql, [neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras, url])
 
-    if (!adatok) {
+    if (!neve) {
         res.status(400).json("Név megadása kötelezö")
     }else{
         try{
@@ -53,6 +57,8 @@ app.post("/ujbolygo", async (req, res) =>{
         }
     }
 })
+
+app.get("/tipus")
 
 
 
