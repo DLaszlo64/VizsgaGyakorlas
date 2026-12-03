@@ -17,6 +17,12 @@ export default function UjEgites(){
         setUzenet(`Készen áll a mentésre: ${nev} (${tipus})`)
         setNev("")
         setTipus("")
+        setTomeg("")
+        setHoldak_szama("")
+        setFold_tavolsag("")
+        setLeiras("")
+        setURL("")
+        setUzenet("")
         setNap_tavolsag("");
         setLeiras("")
     }
@@ -52,6 +58,36 @@ export default function UjEgites(){
             placeholder="Tömege (T)"
             value={tomeg}
             onChange={(e) => setTomeg(e.target.value)}
+          />
+          <input
+            type="number"
+            placeholder="Egyenlito-sugar (KM)"
+            value={egyenlitori_sugar}
+            onChange={(e) => setEgyenlitori_sugar(e.target.value)}
+          />
+          <input
+            type="number"
+            placeholder="Holdak száma (db)"
+            value={holdak_szama}
+            onChange={(e) => setHoldak_szama(e.target.value)}
+          />
+          <input
+            type="number"
+            placeholder="Nap távolság (millió km)"
+            value={nap_tavolsag}
+            onChange={(e) => setNap_tavolsag(e.target.value)}
+          />
+          <input
+            type="text"
+            placeholder="url "
+            value={url}
+            onChange={(e) => setURL(e.target.value)}
+          />
+          <input
+            type="test"
+            placeholder="Üzenet"
+            value={uzenet}
+            onChange={(e) => setUzenet(e.target.value)}
           />
           <textarea
             placeholder="Rövid leírás..."
