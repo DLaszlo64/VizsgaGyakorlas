@@ -1,12 +1,13 @@
 import express from "express"
 import mysql from "mysql2/promise"
 import "dotenv/config"
-import "cors"
+import cors from "cors"
 
 const app = express()
 const PORT = 3000
 
 app.use(express.json())
+app.use(cors())
 
 
 const pool = mysql.createPool({
@@ -55,6 +56,17 @@ app.post("/ujbolygo", async (req, res) =>{
         }catch(err){
             res.status(500).json(err)
         }
+    }
+})
+
+app.get("/tipus", async (req, res) =>{
+    const sql = "SELECT tipus_neve FROM bolygo_tipusok"
+    const [rows] = await pool.query(sql)
+
+    try {
+        res.status(200).json(rows)
+    } catch (error) {
+        res.status(500).json({hiba: error})
     }
 })
 
