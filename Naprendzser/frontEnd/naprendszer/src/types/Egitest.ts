@@ -1,5 +1,4 @@
 export interface Egitest {
-    id:number
     neve: string
     egyenlitoSurgar: number
     naptavolsag:number

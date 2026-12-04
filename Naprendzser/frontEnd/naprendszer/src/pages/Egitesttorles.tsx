@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { data, NavLink } from "react-router-dom";
+import { useState } from "react";
 
 
 export default function EgitestTorlese() {
