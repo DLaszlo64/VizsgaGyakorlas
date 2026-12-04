@@ -22,7 +22,6 @@ body,
   flex-direction: column;
 }
 
-/* Felső világoskék navigációs sáv */
 .top-navbar {
   height: 52px;
   display: flex;
@@ -59,7 +58,6 @@ body,
   flex-direction: column;
 }
 
-/* Főoldal űrháttérrel */
 .hero-space {
   flex: 1;
   min-height: calc(100vh - 64px);
@@ -117,7 +115,6 @@ body,
   background-color: #dc2626;
 }
 
-/* Aloldalak */
 .page-container {
   flex: 1;
   background-image: url('./kepek/solarsystem.jpg');
@@ -149,7 +146,7 @@ background-position: center;
   font-size: 1rem;
 }
 
-/* Űrlapok */
+
 .space-form {
   display: flex;
   flex-direction: column;
@@ -173,7 +170,7 @@ background-position: center;
 }
 
 
-/* Oldal fejléc sor (cím + gomb egymás mellett) */
+
 .page-header-row {
   display: flex;
   justify-content: space-between;
@@ -193,7 +190,7 @@ background-position: center;
   font-size: 0.9rem;
 }
 
-/* Égitestek kártyarács */
+
 .egitest-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -248,7 +245,7 @@ background-position: center;
   line-height: 1.5;
 }
 
-/* Kétoszlopos űrlap az új égitesthez */
+
 .space-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
