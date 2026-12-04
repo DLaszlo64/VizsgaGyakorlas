@@ -40,13 +40,14 @@ export default function Egitestek() {
                     {egitestek.map((egitest) =>(
                       <div key={egitest.id} className="egitest-item">
                           <div>
-                            <h3>#{egitest.id} - {egitest.tipus_neve}</h3>
-                            {egitest.tipus && (<span className="egitest-badge">{egitest.tipus}</span>)}
+                            <h3>#{egitest.bolygo_id} - {egitest.neve}</h3>
+                            {egitest.tipus && (<span className="egitest-badge">{egitest.neve}</span>)}
                           </div>
                           {egitest.fold_tavolsag !== undefined && (
-                            <p className="egitest-meta"><strong>Távolság a Naptól:</strong>{egitest.nap_tavolsag} millio km</p>
+                            <p className="egitest-meta"><strong>Távolság a Naptól:</strong>{egitest.napTavolsag} millio km</p>
                           )}
                           {egitest.leiras && (<p className="egitest-desc">{egitest.leiras}</p>)}
+                          <img src={egitest.url} alt="" width={100} height={100} />
                       </div>
                     ))}
                 </div>

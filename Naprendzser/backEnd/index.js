@@ -60,7 +60,7 @@ app.post("/ujbolygo", async (req, res) =>{
 })
 
 app.get("/tipus", async (req, res) =>{
-    const sql = "SELECT tipus_neve FROM bolygo_tipusok"
+    const sql = `SELECT bolygo_id, neve, egyenlitori_sugar, AVG(nap_tavolsag) AS "napTavolsag", holdak_szama, fold_tavolsag, leiras, url FROM bolygok GROUP BY bolygo_id;`
     const [rows] = await pool.query(sql)
 
     try {
