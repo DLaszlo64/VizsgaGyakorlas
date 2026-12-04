@@ -36,7 +36,7 @@ export default function UjEgitest() {
     };
 
     try {
-      const response = await fetch('http://localhost:3000/api/egitestek', {
+      const response = await fetch('http://localhost:3000/ujbolygo', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -48,7 +48,6 @@ export default function UjEgitest() {
         throw new Error('Nem sikerült rögzíteni az új égitestet!');
       }
 
-      // Sikeres mentés után átirányít az égitestek listájára
       navigate('/egitestek');
     } catch (err) {
       setHiba((err as Error).message);
