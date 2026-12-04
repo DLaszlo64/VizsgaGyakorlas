@@ -1,10 +1,13 @@
 export interface Egitest {
-    neve: string
-    egyenlitoSurgar: number
-    naptavolsag:number
-    holdakSzama: number
-    foldtavolsag: number
-    leiras: string
+    neve:string
+    tipus_id:number
+    tomeg:number
+    egyenlitori_sugar:number
+    holdak_szama:number
+    nap_tavolsag:number
+    fold_tavolsag:number
+    leiras:string
+    url:string
 
   }
   
