@@ -1,16 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useState } from "react";
+import { data, NavLink } from "react-router-dom";
+
 
 export default function EgitestTorlese() {
   const [deleteId, setDeleteId] = useState('');
   const [uzenet, setUzenet] = useState('');
+  const [hiba, setHiba] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleDelete = (e: React.FormEvent) => {
+  const handleDelete = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!deleteId.trim()) return;
+    setUzenet('')
+    setHiba('')
+    if (!deleteId.trim()) {
+      setHiba("Kérlek, add meg a törlendö égitest id-ját")
+      return
+    }
+    setLoading(true)
 
-    setUzenet(`A(z) #${deleteId} azonosítójú égitest törlésre kijelölve.`);
-    setDeleteId('');
+    try{
+      const response = await fetch("http://localhost:3000/torles", {
+        method: "DELETE",
+        headers:{
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({id: Number(deleteId.trim())}),
+      })
+      if (response.status === 404) {
+        throw new Error(`Nem található égitest ezzel az ID-vel: #${deleteId}`)
+      }
+
+      if (!response.ok) {
+        throw new Error("Hiba történt az égitest törlése közben")
+      }
+
+      setUzenet(`Az #${deleteId} azonositoja égitest sikeresen törölve lett`)
+      setDeleteId('')
+    }catch(err){
+      setHiba((err as Error).message)
+    }finally{
+      setLoading(false)
+    }
   };
+
+
 
   return (
     <div className="page-container">
@@ -26,12 +59,13 @@ export default function EgitestTorlese() {
             onChange={(e) => setDeleteId(e.target.value)}
             required
           />
-          <button type="submit" className="space-btn btn-danger">
-            Égitest törlése
+          <button type="submit" className="space-btn btn-danger" disabled={loading}>
+            {loading ? "Törlés folyamatba..." : "Égitest törlése"}
           </button>
         </form>
 
         {uzenet && <p className="success-msg">{uzenet}</p>}
+        {hiba && <p className="error-msg">{hiba}</p>}
       </div>
     </div>
   );
