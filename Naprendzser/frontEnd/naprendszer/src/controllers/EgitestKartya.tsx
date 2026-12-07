@@ -9,7 +9,7 @@ export default function EgitestKartya({ egitest }: EgitestKartyaProps) {
     <div className="egitest-item">
       {egitest.url && (
         <img
-          src={`http://localhost:3000/api/kep-proxy?url=${encodeURIComponent(egitest.url)}`}
+          src={egitest.url}
           alt={egitest.neve}
           width={120}
           height={120}
