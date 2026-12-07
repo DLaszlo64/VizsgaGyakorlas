@@ -8,11 +8,11 @@ export default function EgitestKartya({ egitest }: EgitestKartyaProps) {
   return (
     <div className="egitest-item">
       {egitest.url && (
-        <img src={egitest.url} alt={egitest.neve} width={120} height={120}/>
+        <img src={egitest.url} alt={egitest.neve} width={240} height={120}/>
       )}
 
       <h3>
-        #{egitest.neve} – {egitest.neve}
+        #{egitest.neve} - {egitest.bolygo_id}
       </h3>
       <p className="egitest-meta">
         <strong>Típus ID:</strong> {egitest.tipus_id} | <strong>Holdak:</strong>{' '}
