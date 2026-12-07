@@ -8,7 +8,7 @@ export default function EgitestKartya({ egitest }: EgitestKartyaProps) {
   return (
     <div className="egitest-item">
       {egitest.url && (
-        <img src={egitest.url} alt={egitest.neve} width={240} height={120}/>
+        <img src={egitest.url.trim().replace("/600px-", "/500px-")} alt={egitest.neve} width={240} height={120}/>
       )}
 
       <h3>
