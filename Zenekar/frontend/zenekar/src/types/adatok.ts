@@ -5,7 +5,7 @@ export interface Zenekarok{
     orszag:string,
     varos:string,
     aktiv_evek:string,
-    tagok:Text,
+    tagok:string,
     legsikeresebb_album:string,
     kep_url: URL
 }
