@@ -43,6 +43,7 @@ app.post("/ujzenekar", async (req, res) =>{
             res.status(201).json(rows.id)
         }catch(err){
             res.status(500).json(err)
+            aktiv_evek
         }
     }
 
