@@ -34,13 +34,13 @@ app.get("/zenekar", async (req, res) =>{
 
 app.post("/ujzenekar", async (req, res) =>{
     const {id, nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url} = req.body
-    const sql = "INSERT INTO zenekarok(id, nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url) VALUES(?,?,?,?,?,?,?,?,?)"
+    const sql = "INSERT INTO zenekarok(nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url) VALUES(?,?,?,?,?,?,?,?,?)"
     const sqlID = "SELECT MAX(id) FROM zenekarok"
     if (!id||!nev || !stilus_id || !orszag || !varos || !aktiv_evek || !tagok || !legsikeresebb_album || !kep_url) {
         res.status(400).json("Hiányos adatok")
     }else{
         try{
-            const [rows] = await pool.query(sql, [id, nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url])
+            const [rows] = await pool.query(sql, [ nev, stilus_id, orszag, varos, aktiv_evek, tagok, legsikeresebb_album, kep_url])
             const [IDRows] = await pool.query(sqlID)
             res.status(201).json({message: IDRows}, rows)
         }catch(err){
