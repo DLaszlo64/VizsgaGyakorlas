@@ -6,7 +6,7 @@ interface ZenakarokPopUp{
 }
 
 function EvekDarabolas(aktivevek: string): number {
-    const reszek = aktivevek.split('-')
+    const reszek = aktivevek.split('–')
 
     const kezdoEv = parseInt(reszek[0], 10)
 
@@ -24,7 +24,7 @@ export default function aktivEvek({zenekarok, onBezaras}: ZenakarokPopUp){
         <div onClick={onBezaras}>
             <div onClick={(e) => e.stopPropagation()}>
             <h2>A(z) 127.0.0.1:5500 üzenete</h2>
-            <p>A  {zenekarok.nev} {EvekDarabolas(zenekarok.aktiv_evek ?? "")} évig volt aktiv</p>
+            <p>A  {zenekarok.nev} {EvekDarabolas(zenekarok.aktiv_evek)} évig volt aktiv</p>
             <button onClick={onBezaras}>ok</button>
         </div>
         </div>
