@@ -11,6 +11,9 @@ export default function ZenekarokKartya({zenekarok} : ZenekarokKartyaProps){
             <p>Szarmazási helye: {zenekarok.orszag}, {zenekarok.varos}</p>
             <p>Aktiv évek: {zenekarok.aktiv_evek}</p>
             <p>Tagok:{zenekarok.tagok}</p>
+            <p>Legsikeresebb album:{zenekarok.legsikeresebb_album}</p>
+            <img src={`${zenekarok.kep_url}`} alt="" />
+            <button>Aktiv évek száma</button>
         </div>
     )
 }

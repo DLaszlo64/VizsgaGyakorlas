@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
 import Kezdooldal from './pages/Kezdooldal'
+import NagyCsapatok from './pages/NagyCsapatai'
 import './App.css'
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         <main>
             <Routes>
               <Route path='/' element={<Kezdooldal/>}/>
+              <Route path='/NagyCsapatai' element={<NagyCsapatok/>}/>
             </Routes>
         </main>
       </div>
